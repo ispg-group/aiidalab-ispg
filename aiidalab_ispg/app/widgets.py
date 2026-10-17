@@ -410,7 +410,7 @@ class TrajectoryManagerWidget(StructureManagerWidget):
         if isinstance(structure, ase.Atoms):
             if structure_node_type == TrajectoryData:
                 structure_node = structure_node_type(
-                    structurelist=(StructureData(ase=structure),)
+                    structurelist=[StructureData(ase=structure)]
                 )
             else:
                 structure_node = structure_node_type(ase=structure)
@@ -429,10 +429,10 @@ class TrajectoryManagerWidget(StructureManagerWidget):
             # TrajectoryData cannot be created from Atoms object
             if structure_node_type == TrajectoryData:
                 if isinstance(structure, StructureData):
-                    return structure_node_type(structurelist=(structure,))
+                    return structure_node_type(structurelist=[structure])
                 elif isinstance(structure, CifData):
                     return structure_node_type(
-                        structurelist=(StructureData(ase=structure.get_ase()),)
+                        structurelist=[StructureData(ase=structure.get_ase())]
                     )
                 else:
                     msg = f"Unexpected node type {type(structure)}"
