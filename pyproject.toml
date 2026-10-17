@@ -15,6 +15,10 @@ target-version = "py39"
 [tool.ruff.lint.isort]
 known-first-party = ["aiida", "aiidalab_widgets_base", "aiidalab_ispg"]
 
+# We can enable return-type inference once we switch to ipywidgets8
+#[tool.ty.analysis]
+#return-type-inference = "always"
+
 [tool.ty.environment]
 python-version = "3.9"
 

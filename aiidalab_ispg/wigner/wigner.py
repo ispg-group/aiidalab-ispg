@@ -205,7 +205,7 @@ def error(msg: str):
 
 
 def read_qm_output(fname: str, fmt: str = "auto") -> dict:
-    from cclib.io import ccread  # ty: ignore[unresolved-import]
+    from cclib.io import ccread  # ty: ignore[import-not-found]
 
     path = Path(fname)
     try:

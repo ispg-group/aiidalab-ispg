@@ -320,7 +320,7 @@ class SubmitAtmospecAppWorkChainStep(SubmitWorkChainStepBase):
         assert self.input_structure is not None
 
         bp = self._get_parameters_from_ui()
-        builder = AtmospecWorkChain.get_builder()  # ty: ignore[unresolved-attribute]
+        builder = AtmospecWorkChain.get_builder()  # ty: ignore[missing-union-attribute]
 
         builder.code = load_code(self.codes_selector.orca.value)
         builder.structure = self.input_structure
@@ -354,8 +354,8 @@ class SubmitAtmospecAppWorkChainStep(SubmitWorkChainStepBase):
             raise NotImplementedError(msg)
 
         builder.optimize = bp.optimize
-        builder.opt.orca.parameters = gs_opt_parameters  # ty: ignore[unresolved-attribute]
-        builder.exc.orca.parameters = es_parameters  # ty: ignore[unresolved-attribute]
+        builder.opt.orca.parameters = gs_opt_parameters  # ty: ignore[missing-attribute]
+        builder.exc.orca.parameters = es_parameters  # ty: ignore[missing-attribute]
 
         num_proc = self.resources_settings.num_mpi_tasks.value
         if num_proc > 1:
@@ -364,28 +364,28 @@ class SubmitAtmospecAppWorkChainStep(SubmitWorkChainStepBase):
             # which can be trivially launched in parallel.
             # We also paralelize EOM-CCSD as it is expensive and likely
             # used only for single point calculations.
-            builder.opt.orca.parameters["input_blocks"]["pal"] = {"nproc": num_proc}  # ty: ignore[unresolved-attribute]
+            builder.opt.orca.parameters["input_blocks"]["pal"] = {"nproc": num_proc}  # ty: ignore[missing-attribute]
             if bp.excited_method == ExcitedStateMethod.CCSD:
-                builder.exc.orca.parameters["input_blocks"]["pal"] = {"nproc": num_proc}  # ty: ignore[unresolved-attribute]
+                builder.exc.orca.parameters["input_blocks"]["pal"] = {"nproc": num_proc}  # ty: ignore[missing-attribute]
 
         metadata = self._build_orca_metadata(num_proc)
-        builder.opt.orca.metadata = metadata  # ty: ignore[unresolved-attribute]
-        builder.exc.orca.metadata = deepcopy(metadata)  # ty: ignore[unresolved-attribute]
+        builder.opt.orca.metadata = metadata  # ty: ignore[missing-attribute]
+        builder.exc.orca.metadata = deepcopy(metadata)  # ty: ignore[missing-attribute]
         if bp.excited_method != ExcitedStateMethod.CCSD:
-            builder.exc.orca.metadata.options.resources["tot_num_mpiprocs"] = 1  # ty: ignore[unresolved-attribute]
-            builder.exc.orca.metadata.options.resources["num_mpiprocs_per_machine"] = 1  # ty: ignore[unresolved-attribute]
+            builder.exc.orca.metadata.options.resources["tot_num_mpiprocs"] = 1  # ty: ignore[missing-attribute]
+            builder.exc.orca.metadata.options.resources["num_mpiprocs_per_machine"] = 1  # ty: ignore[missing-attribute]
 
         # Fetch GBW file from optimization step, to be used as a guess
         # for subsequent excited state calculations.
-        builder.opt.orca.metadata.options.additional_retrieve_list = ["aiida.gbw"]  # ty: ignore[unresolved-attribute]
+        builder.opt.orca.metadata.options.additional_retrieve_list = ["aiida.gbw"]  # ty: ignore[missing-attribute]
 
         # Clean the remote directory by default,
         # we're copying back the main output file and gbw file anyway.
-        builder.exc.clean_workdir = Bool(True)  # ty: ignore[unresolved-attribute]
-        builder.opt.clean_workdir = Bool(True)  # ty: ignore[unresolved-attribute]
+        builder.exc.clean_workdir = Bool(True)  # ty: ignore[missing-attribute]
+        builder.opt.clean_workdir = Bool(True)  # ty: ignore[missing-attribute]
 
-        builder.exc.orca.metadata.description = "ORCA TDDFT calculation"  # ty: ignore[unresolved-attribute]
-        builder.opt.orca.metadata.description = "ORCA geometry optimization"  # ty: ignore[unresolved-attribute]
+        builder.exc.orca.metadata.description = "ORCA TDDFT calculation"  # ty: ignore[missing-attribute]
+        builder.opt.orca.metadata.description = "ORCA geometry optimization"  # ty: ignore[missing-attribute]
 
         # Wigner will be sampled only when optimize == True
         builder.nwigner = bp.nwigner

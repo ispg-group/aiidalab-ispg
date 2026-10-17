@@ -124,16 +124,16 @@ class SubmitOptimizationWorkChainStep(SubmitWorkChainStepBase):
         assert self.input_structure is not None
 
         parameters = self._get_parameters_from_ui()
-        builder = ConformerOptimizationWorkChain.get_builder()  # ty: ignore[unresolved-attribute]
+        builder = ConformerOptimizationWorkChain.get_builder()  # ty: ignore[missing-union-attribute]
 
         builder.structure = self.input_structure
-        builder.orca.code = load_code(self.code_settings.orca.value)  # ty: ignore[unresolved-attribute]
+        builder.orca.code = load_code(self.code_settings.orca.value)  # ty: ignore[missing-attribute]
 
         num_mpiprocs = self.resources_settings.num_mpi_tasks.value
-        builder.orca.metadata = self._build_orca_metadata(num_mpiprocs)  # ty: ignore[unresolved-attribute]
-        builder.orca.parameters = self._build_orca_params(parameters)  # ty: ignore[unresolved-attribute]
+        builder.orca.metadata = self._build_orca_metadata(num_mpiprocs)  # ty: ignore[missing-attribute]
+        builder.orca.parameters = self._build_orca_params(parameters)  # ty: ignore[missing-attribute]
         if num_mpiprocs > 1:
-            builder.orca.parameters["input_blocks"]["pal"] = {"nproc": num_mpiprocs}  # ty: ignore[unresolved-attribute]
+            builder.orca.parameters["input_blocks"]["pal"] = {"nproc": num_mpiprocs}  # ty: ignore[missing-attribute]
 
         # Clean the remote directory by default,
         # We're copying back the main output file and gbw file anyway.

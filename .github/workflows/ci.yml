@@ -21,8 +21,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
-          # nbstripout requires python 3.10
-          python-version: "3.10"
+          python-version: "3.9"
           activate-environment: true
 
       - name: Install app for type checking
