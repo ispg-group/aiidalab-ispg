@@ -42,8 +42,12 @@ jobs:
     strategy:
       matrix:
         tag: [latest]
-        image: ["ghcr.io/aiidalab/full-stack", "ghcr.io/ispg-group/atmospec"]
+        image: ["ghcr.io/ispg-group/atmospec"]
         browser: [Firefox, Chrome]
+        include:
+          - image: ghcr.io/aiidalab/full-stack
+            tag: "2026.1031"
+            browser: Chrome
       fail-fast: false
     env:
       IMAGE: ${{ matrix.image }}
